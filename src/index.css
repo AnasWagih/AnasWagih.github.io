@@ -250,7 +250,7 @@ h1 span {
 .plot i:nth-child(n + 3) {
   bottom: 0;
 }
-canvas {
+.sculpture canvas {
   display: block;
   aspect-ratio: 1;
   width: 90%;
@@ -258,7 +258,7 @@ canvas {
   cursor: grab;
   touch-action: pan-y;
 }
-canvas:active {
+.sculpture canvas:active {
   cursor: grabbing;
 }
 figcaption {
@@ -479,6 +479,15 @@ figcaption svg {
   align-items: start;
   padding-block: 66px;
 }
+.portrait {
+  display: block;
+  width: min(83%, 292px);
+  margin-left: 8px;
+  height: auto;
+  border-radius: 50%;
+  outline: 2px dotted var(--line);
+  outline-offset: 5px;
+}
 .cv {
   display: inline-flex;
   align-items: center;
@@ -603,6 +612,10 @@ details span {
   .profile {
     grid-template-columns: 1fr;
     padding-block: 40px;
+  }
+  .portrait {
+    width: min(76%, 242px);
+    margin: 0 auto 32px;
   }
   .profile p {
     max-width: none;

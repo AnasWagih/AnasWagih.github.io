@@ -110,7 +110,7 @@ function App() {
           <Sculpture dark={dark} />
         </section>
         <Portfolio />
-        <Profile />
+        <Profile dark={dark} />
       </main>
     </>
   );

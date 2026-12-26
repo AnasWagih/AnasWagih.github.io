@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Plus } from "lucide-react";
+import { Portrait } from "./Portrait";
 import { Dots } from "./Dots";
 import { certificates, email, github, linkedin } from "./work";
 
@@ -59,7 +60,7 @@ function Contact() {
   );
 }
 
-export function Profile() {
+export function Profile({ dark }: { dark: boolean }) {
   return (
     <>
       <section id="experience" className="section profile">
@@ -108,11 +109,14 @@ export function Profile() {
         </div>
       </section>
       <section id="about" className="section profile">
-        <div className="section-head">
-          <h2>
-            <Dots name="marker" />
-            About me
-          </h2>
+        <div>
+          <div className="section-head">
+            <h2>
+              <Dots name="marker" />
+              About me
+            </h2>
+          </div>
+          <Portrait dark={dark} />
         </div>
         <div>
           <p>
