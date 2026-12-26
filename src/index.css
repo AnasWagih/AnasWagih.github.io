@@ -481,12 +481,15 @@ figcaption svg {
 }
 .portrait {
   display: block;
-  width: min(83%, 292px);
-  margin-left: 8px;
+  width: min(85%, 300px);
+  aspect-ratio: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.portrait canvas {
+  width: 100%;
   height: auto;
-  border-radius: 50%;
-  outline: 2px dotted var(--line);
-  outline-offset: 5px;
+  display: block;
 }
 .cv {
   display: inline-flex;
@@ -614,7 +617,7 @@ details span {
     padding-block: 40px;
   }
   .portrait {
-    width: min(76%, 242px);
+    width: min(88%, 268px);
     margin: 0 auto 32px;
   }
   .profile p {
