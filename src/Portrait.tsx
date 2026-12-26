@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { portraitRenderer } from "./portraitMesh";
 
-export function Portrait({ dark }: { dark: boolean }) {
+export function Portrait() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<ReturnType<typeof portraitRenderer> | null>(null);
   const [showLogo, setShowLogo] = useState(false);
@@ -11,10 +11,6 @@ export function Portrait({ dark }: { dark: boolean }) {
     renderer.current = scene;
     return scene.dispose;
   }, []);
-
-  useEffect(() => {
-    renderer.current?.setTheme(dark);
-  }, [dark]);
 
   useEffect(() => {
     renderer.current?.morph(showLogo);

@@ -45,15 +45,14 @@ function samplePortrait() {
         line[col + 1] === "." ||
         grid[row - 1]?.[col] === "." ||
         grid[row + 1]?.[col] === ".";
+      const ink = tone ** 0.82;
+      const weight = edge ? Math.max(ink, 0.62) : ink;
       const fade = smooth(clamp((side - row - 1) / 14));
       points.push({
         x: col + 0.5,
         y: row + 0.5,
-        tone,
-        edge,
-        fade,
-        opacity: 0,
-        radius: 0,
+        opacity: (0.19 + 0.81 * weight) * fade,
+        radius: 0.145 + 0.225 * weight,
         delay: (0.18 * row) / side + 0.15 * Math.random(),
         arc: (Math.random() - 0.5) * 19,
         dx: 0,
@@ -71,18 +70,7 @@ function samplePortrait() {
 export function portraitRenderer(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d")!;
   const points = samplePortrait();
-  let color = "";
-  function setTheme(dark: boolean) {
-    color = getComputedStyle(canvas).getPropertyValue("--ink").trim();
-    for (const p of points) {
-      // Compensate for the area of a dot changing with its radius squared.
-      const ink = dark ? p.tone ** 0.82 : (1 - p.tone) ** 0.53;
-      const weight = p.edge ? Math.max(ink, 0.62) : ink;
-      p.opacity = (0.19 + 0.81 * weight) * p.fade;
-      p.radius = 0.145 + 0.225 * weight;
-    }
-    schedule();
-  }
+  const color = getComputedStyle(canvas).getPropertyValue("--ink").trim();
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0,
     last = 0,
@@ -162,8 +150,8 @@ export function portraitRenderer(canvas: HTMLCanvasElement) {
   canvas.addEventListener("pointermove", point);
   canvas.addEventListener("pointerleave", relax);
   motion.addEventListener("change", relax);
+  schedule();
   return {
-    setTheme,
     morph(showLogo: boolean) {
       cursor = null;
       end = Number(showLogo);

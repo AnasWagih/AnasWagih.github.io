@@ -11,17 +11,7 @@
   font-display: swap;
 }
 :root {
-  --paper: #fafaf8;
-  --ink: #191918;
-  --text: #575755;
-  --line: #dcdcd7;
-  --accent: #ff560c;
-  --soft: #f1f1ee;
-  --dots: #d9d9d6;
   --mono: Mono, monospace;
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
   --paper: #121212;
   --ink: #f3f3ef;
   --text: #b6b6b1;
@@ -29,7 +19,7 @@
   --accent: #ff6e30;
   --soft: #212120;
   --dots: #333332;
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 * {
   box-sizing: border-box;
@@ -137,11 +127,6 @@ nav {
 }
 nav a {
   gap: 4px;
-}
-.theme {
-  margin-left: 31px;
-  border-left: 1px solid var(--line);
-  padding: 2px 0 2px 29px;
 }
 .intro {
   display: grid;
@@ -341,7 +326,6 @@ figcaption svg {
 }
 @media (hover: hover) {
   nav a:hover,
-  .theme:hover,
   figcaption button:hover,
   .actions a:not(.primary):hover,
   .bio a:not(.primary):hover {
@@ -374,10 +358,6 @@ figcaption svg {
   nav {
     gap: 14px;
     font-size: 13px;
-  }
-  .theme {
-    margin-left: 14px;
-    padding-left: 14px;
   }
   .intro {
     display: flex;
@@ -440,23 +420,8 @@ figcaption svg {
     gap: 10px;
     font-size: 12px;
   }
-  .theme {
-    padding-left: 10px;
-    margin-left: 10px;
-  }
 }
 @media (max-width: 370px) {
-  nav a:last-child {
-    display: none;
-  }
-  nav {
-    gap: 10px;
-    font-size: 12px;
-  }
-  .theme {
-    padding-left: 8px;
-    margin-left: 8px;
-  }
   .brand svg {
     width: 34px;
   }
@@ -878,8 +843,12 @@ html:has(dialog[open]) {
   border-top: 1px solid var(--line);
 }
 @media (min-width: 801px) {
-  .project h3 { align-self: end; }
-  .project .external { align-self: start; }
+  .project h3 {
+    align-self: end;
+  }
+  .project .external {
+    align-self: start;
+  }
 }
 .project h3 {
   display: flex;

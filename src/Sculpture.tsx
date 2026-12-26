@@ -4,7 +4,7 @@ import { createRenderer } from "./matrix";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-export function Sculpture({ dark }: { dark: boolean }) {
+export function Sculpture() {
   const [paused, setPaused] = useState(reduced.matches);
   const canvas = useRef<HTMLCanvasElement>(null);
   const state = useRef({ x: 0, y: 0, t: 0 });
@@ -22,15 +22,13 @@ export function Sculpture({ dark }: { dark: boolean }) {
     reduced.addEventListener("change", onChange);
     const size = new ResizeObserver(() => paint.current());
     size.observe(canvas.current!);
+    paint.current();
     return () => {
       size.disconnect();
       reduced.removeEventListener("change", onChange);
     };
   }, []);
 
-  useEffect(() => {
-    paint.current();
-  }, [dark]);
   useEffect(() => {
     let frame = 0,
       last = 0;

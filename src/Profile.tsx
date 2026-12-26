@@ -60,7 +60,7 @@ function Contact() {
   );
 }
 
-export function Profile({ dark }: { dark: boolean }) {
+export function Profile() {
   return (
     <>
       <section id="experience" className="section profile">
@@ -116,7 +116,7 @@ export function Profile({ dark }: { dark: boolean }) {
               About me
             </h2>
           </div>
-          <Portrait dark={dark} />
+          <Portrait />
         </div>
         <div>
           <p>

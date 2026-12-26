@@ -1,13 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Github,
-  Linkedin,
-  Mail,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { Dots } from "./Dots";
 import { Sculpture } from "./Sculpture";
 import { email, github, linkedin } from "./work";
@@ -36,23 +28,6 @@ function Clock() {
 }
 
 function App() {
-  const [dark, setDark] = useState(
-    document.documentElement.dataset.theme === "dark",
-  );
-  function toggleTheme() {
-    const theme = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#fafaf8" : "#121212");
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      /* Session only */
-    }
-    setDark(!dark);
-  }
-
   return (
     <>
       <a className="skip" href="#projects">
@@ -71,13 +46,6 @@ function App() {
             Contact <ArrowUpRight size={15} />
           </a>
         </nav>
-        <button
-          className="theme"
-          onClick={toggleTheme}
-          aria-label={dark ? "Use light theme" : "Use dark theme"}
-        >
-          {dark ? <Sun size={19} /> : <Moon size={19} />}
-        </button>
       </header>
       <main className="wrap">
         <section className="intro" aria-label="Introduction">
@@ -107,10 +75,10 @@ function App() {
               </a>
             </div>
           </div>
-          <Sculpture dark={dark} />
+          <Sculpture />
         </section>
         <Portfolio />
-        <Profile dark={dark} />
+        <Profile />
       </main>
     </>
   );
